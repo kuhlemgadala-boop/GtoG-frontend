@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>G to G Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Book a Service</h1>
+  
+  <form id="bookingForm">
+    <label>Client Name:</label>
+    <input type="text" name="clientName" placeholder="Your Name" required />
+
+    <label>Service Type:</label>
+    <select name="serviceType" required>
+      <option value="">Select a service</option>
+      <option value="Plumbing">Plumbing</option>
+      <option value="Electrical">Electrical</option>
+      <option value="Painting">Painting</option>
+      <option value="Carpentry">Carpentry</option>
+    </select>
+
+    <label>Date & Time:</label>
+    <input type="datetime-local" name="dateTime" required />
+
+    <label>Address:</label>
+    <input type="text" name="address" placeholder="123 Main St" required />
+
+    <button type="submit">Create Booking</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const form = document.getElementById("bookingForm");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        clientName: form.clientName.value,
+        serviceType: form.serviceType.value,
+        dateTime: form.dateTime.value,
+        address: form.address.value
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/bookings/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        if (res.ok) {
+          status.textContent = "Booking Created!";
+          form.reset();
+        } else {
+          status.textContent = "Error: " + (result.error || "Something went wrong");
+        }
+      } catch (err) {
+        status.textContent = "Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

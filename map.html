@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>G to G - Map</title>
+    <style>#map {height: 500px;width:100%;}</style>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_KEY"></script>
+</head>
+<body>
+    <h1>Bookings Map</h1>
+    <div id="map"></div>
+
+    <script>
+        const map = new google.maps.Map(document.getElementById('map'), {
+            center: {lat: -33.9249, lng: 18.4241}, // example: Cape Town
+            zoom: 12
+        });
+
+        async function loadBookings() {
+            const res = await fetch('http://localhost:5000/bookings/');
+            const bookings = await res.json();
+            bookings.forEach(b => {
+                if(b.lat && b.lng){
+                    new google.maps.Marker({
+                        position: {lat: parseFloat(b.lat), lng: parseFloat(b.lng)},
+                        map,
+                        title: `${b.clientName} - ${b.serviceType} (${b.status})`
+                    });
+                }
+            });
+        }
+
+        loadBookings();
+        setInterval(loadBookings, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>G to G Worker Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <h1>Worker Dashboard</h1>
+  <table id="bookingsTable">
+    <thead>
+      <tr>
+        <th>Client Name</th>
+        <th>Service Type</th>
+        <th>Date & Time</th>
+        <th>Address</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="4">Loading bookings...</td></tr>
+    </tbody>
+  </table>
+
+  <script>
+    const tableBody = document.querySelector("#bookingsTable tbody");
+
+    async function loadBookings() {
+      try {
+        const res = await fetch("http://localhost:5000/bookings");
+        const bookings = await res.json();
+
+        tableBody.innerHTML = "";
+
+        if (!bookings.length) {
+          tableBody.innerHTML = "<tr><td colspan='4'>No bookings found</td></tr>";
+          return;
+        }
+
+        bookings.forEach(b => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${b.clientName}</td>
+            <td>${b.serviceType}</td>
+            <td>${b.dateTime}</td>
+            <td>${b.address}</td>
+          `;
+          tableBody.appendChild(row);
+        });
+      } catch (err) {
+        tableBody.innerHTML = `<tr><td colspan="4">Error loading bookings: ${err.message}</td></tr>`;
+      }
+    }
+
+    loadBookings();
+    setInterval(loadBookings, 5000); // Refresh every 5 seconds
+  </script>
+</body>
+</html>
