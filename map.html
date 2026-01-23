@@ -16,7 +16,7 @@
         });
 
         async function loadBookings() {
-            const res = await fetch('http://localhost:5000/bookings/');
+            const res = await fetch('https://gtog-backend.onrender.com/bookings/');
             const bookings = await res.json();
             bookings.forEach(b => {
                 if(b.lat && b.lng){

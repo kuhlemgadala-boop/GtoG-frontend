@@ -47,7 +47,7 @@
       };
 
       try {
-        const res = await fetch("http://localhost:5000/bookings/create", {
+        const res = await fetch("https://gtog-backend.onrender.com/bookings/create", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data)

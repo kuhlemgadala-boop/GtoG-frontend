@@ -1,6 +1,6 @@
 const form = document.getElementById("bookingForm");
 const list = document.getElementById("bookingsList");
-const backendURL = "http://localhost:5000"; // change when published
+const backendURL = "https://gtog-backend.onrender.com"; // change when published
 
 // Submit booking
 form.addEventListener("submit", async (e) => {

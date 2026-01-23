@@ -32,7 +32,7 @@
 
     async function loadBookings() {
       try {
-        const res = await fetch("http://localhost:5000/bookings");
+        const res = await fetch("https://gtog-backend.onrender.com/bookings");
         const bookings = await res.json();
 
         tableBody.innerHTML = "";
